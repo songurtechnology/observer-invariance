@@ -6,6 +6,8 @@ Code, raw results and figures for the paper:
 
 Archived on Zenodo: DOI 10.5281/zenodo.24943161, https://doi.org/10.5281/zenodo.24943161 (release v1.0.0).
 
+Film of the paper (every grid computed with this code): https://youtu.be/R9ualWvihlQ
+
 Everything is plain Python (NumPy, SciPy, Matplotlib), deterministic, and uses fixed random seeds. Every number in the paper can be regenerated from this folder. The JSON files in `results/` are the outputs of the run that the paper reports.
 
 ## Quick start
