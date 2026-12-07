@@ -32,9 +32,23 @@ Run every command from this folder (the one that contains `README.md`).
 | 5.7 reversible control | `experiments/09_reversible.py` | printed | 1,024 / 1,024 touches persist |
 | 8 quantum bridge | `experiments/10_quantum.py` | `quantum.json` | trace distance 1.00 vs 0.03 |
 | 5.8 independent re-implementation | `verify/independent.py results/scan_results.json` | printed | 0 mismatches in 840 |
-| 5.8 attacks A–E | `verify/attacks.py A` … `E` | `attack_*.json`, `attack_*.log` | see paper 5.8 |
+| 5.8 attacks A–E | `verify/attacks.py A` … `E` | `attack_*.json` | see paper 5.8 |
 
 `experiments/core.py` holds the shared engine (Life-like step, scenes, individuation, comparison). `verify/independent.py` deliberately shares **no** code with it: it re-implements the dynamics, the observers, the individuation and the comparison from scratch, so that a bug in the engine would show up as a mismatch.
+
+## Large outputs that are regenerated rather than stored
+
+Four raw outputs (about 230 KB together), Figure 1 and the run logs are not stored in this repository. Each is rebuilt exactly by the command shown; the SHA-256 checksums are those of the files from the reported run, and a fresh run reproduces them byte for byte (checked on 7 December 2026):
+
+| File | Command | SHA-256 |
+| --- | --- | --- |
+| `results/pilot_results.json` | `python3 experiments/01_pilot.py` | `3ff2a21ecdf90485452a57f4196b3f86c722bb978b0ef016385de0a6db5d9396` |
+| `results/scan_results.json` | `python3 experiments/02_exhaustive_2x2.py` | `fa621ded84b1a36cfc86adc42d98cf71e1af8f9103e89099ee315ea0dc44347b` |
+| `results/observers_3x3.json` | `python3 experiments/06_bigger_and_nonlinear_observers.py 3x3` | `96973ef5af998959fc98920801e13eabbb2172478a3cc1873634809c03443cee` |
+| `results/observers_nonlinear.json` | `python3 experiments/06_bigger_and_nonlinear_observers.py nonlinear` | `7821404fd2d920e49f36035f5b3d9e3848e954806d76da8c3bf8942141f54616` |
+| `figures/Figure1_pilot.png` | `python3 figures/make_figure1.py` (needs `pilot_results.json`) | not checked (depends on the Matplotlib version) |
+
+Run `bash run_all.sh` to rebuild everything, or run only the four commands above (about 10 minutes) before `verify/independent.py` and `verify/necessity_tally.py`, which read these files.
 
 ## Definitions in one paragraph
 
