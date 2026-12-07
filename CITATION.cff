@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Which Observers Agree on What Exists? A Vacuum-Inertness Criterion for Observer-Invariant Individuals in Life-like Cellular Automata — code and data"
+authors:
+  - family-names: Songur
+    given-names: Şoreş
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+type: software
+repository-code: "https://github.com/songurtechnology/observer-invariance"
