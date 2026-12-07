@@ -4,6 +4,8 @@ Code, raw results and figures for the paper:
 
 > Şoreş Songur, *Which Observers Agree on What Exists? A Vacuum-Inertness Criterion for Observer-Invariant Individuals in Life-like Cellular Automata* (2026, preprint).
 
+Archived on Zenodo: DOI 10.5281/zenodo.24943161, https://doi.org/10.5281/zenodo.24943161 (release v1.0.0).
+
 Everything is plain Python (NumPy, SciPy, Matplotlib), deterministic, and uses fixed random seeds. Every number in the paper can be regenerated from this folder. The JSON files in `results/` are the outputs of the run that the paper reports.
 
 ## Quick start
